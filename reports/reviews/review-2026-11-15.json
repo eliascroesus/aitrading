@@ -1,0 +1,157 @@
+{
+  "inputs": {
+    "runs": [
+      {
+        "date": "2026-10-22-child-refine-crypto-entry-mode-high-breakout-3",
+        "equity": 100.0,
+        "equity_net": 100.0,
+        "n_positions": 0,
+        "ai_cost_usd": 0.0
+      },
+      {
+        "date": "2026-10-22-child-refine-crypto-entry-mode-high-breakout-3",
+        "equity": 100.0,
+        "equity_net": 100.0,
+        "n_positions": 0,
+        "ai_cost_usd": 0.0
+      },
+      {
+        "date": "2026-10-22-child-refine-crypto-entry-mode-high-breakout-4",
+        "equity": 100.0,
+        "equity_net": 100.0,
+        "n_positions": 0,
+        "ai_cost_usd": 0.0
+      },
+      {
+        "date": "2026-10-22-child-refine-crypto-entry-mode-high-breakout-4",
+        "equity": 100.0,
+        "equity_net": 100.0,
+        "n_positions": 0,
+        "ai_cost_usd": 0.0
+      },
+      {
+        "date": "2026-10-22",
+        "equity": 100.67,
+        "equity_net": 100.25192951,
+        "n_positions": 5,
+        "ai_cost_usd": 0.04058529
+      },
+      {
+        "date": "2026-10-22",
+        "equity": 100.4,
+        "equity_net": 99.98192951,
+        "n_positions": 6,
+        "ai_cost_usd": 0.0
+      }
+    ],
+    "n_decisions": 7,
+    "actions": {
+      "approve": 1,
+      "reduce_half": 1,
+      "veto": 5
+    },
+    "orders": [
+      {
+        "symbol": "CSX",
+        "side": "buy",
+        "notional": 17.94,
+        "ok": true,
+        "fill_price": 0.0,
+        "filled_qty": 0.0,
+        "message": "OrderStatus.ACCEPTED"
+      },
+      {
+        "symbol": "PKG",
+        "side": "buy",
+        "notional": 8.12,
+        "ok": true,
+        "fill_price": 0.0,
+        "filled_qty": 0.0,
+        "message": "OrderStatus.ACCEPTED"
+      }
+    ],
+    "exits": [
+      {
+        "symbol": "MRK",
+        "reason": "news_material_negative",
+        "ok": true,
+        "price": 0.0,
+        "bars_held": 1,
+        "message": "OrderStatus.ACCEPTED",
+        "asset_class": "stock",
+        "pnl_usd": null,
+        "r_multiple": null
+      }
+    ],
+    "llm_calls": 28,
+    "llm_failures": 0,
+    "ai_cost_usd": 0.042134985,
+    "cost_per_decision_usd": 0.006019283571428571,
+    "shadow_vs_primary": null
+  },
+  "report": {
+    "findings": [
+      {
+        "severity": "warning",
+        "area": "data",
+        "finding": "Journal 'date' field holds variant labels ('2026-10-22-child-refine-crypto-entry-mode-high-breakout-3' and '-4'), each logged twice with equity 100.0, 0 positions, 0 cost. Research children are mixed with live runs and duplicated, which can distort weekly equity, cost and drawdown aggregates.",
+        "proposed_change": "Store run date and variant id in separate fields, dedupe run records, and keep research/child variants out of the live journal summary."
+      },
+      {
+        "severity": "critical",
+        "area": "cost",
+        "finding": "The gap between equity and equity_net matches in both 2026-10-22 runs (100.67 vs 100.25192951; 100.4 vs 99.98192951) and is far larger than total ai_cost_usd 0.042134985. Net equity ended at 99.98192951, below the 100.0 start, so an unexplained deduction is driving the net loss.",
+        "proposed_change": "Itemize every deduction behind equity_net (AI, commissions, fees, budget reservations) per run and reconcile it before the next weekly review."
+      },
+      {
+        "severity": "warning",
+        "area": "cost",
+        "finding": "Run-level ai_cost_usd sums to 0.04058529, but the summary reports 0.042134985. Cost attribution is incomplete. 28 LLM calls for 7 decisions means about 4 calls per decision.",
+        "proposed_change": "Attribute every LLM call to a run and decision. Test whether fewer calls per decision (e.g., one consolidated filter call) give the same verdicts."
+      },
+      {
+        "severity": "warning",
+        "area": "data",
+        "finding": "Both buy orders (CSX notional 17.94, PKG 8.12) and the MRK exit show OrderStatus.ACCEPTED with fill_price 0.0 and filled_qty 0.0. MRK pnl_usd and r_multiple are null. Positions went from 5 to 6 with no fill confirmation, so realized PnL and R cannot be audited.",
+        "proposed_change": "Poll for and record actual fills (price, qty) and realized PnL/R before journaling. Flag any position count change that has no confirmed fill."
+      },
+      {
+        "severity": "warning",
+        "area": "process",
+        "finding": "The LLM filter vetoed 5 of 7 decisions (1 approve, 1 reduce_half). This is a veto-heavy pattern. It may be appropriate caution, but with shadow_vs_primary null there is no evidence the vetoes avoided losses rather than forgone gains.",
+        "proposed_change": "Enable shadow tracking of the outcomes of vetoed and reduced signals versus the rules-only baseline before relying on the filter's veto rate."
+      },
+      {
+        "severity": "info",
+        "area": "risk",
+        "finding": "The MRK exit fired on 'news_material_negative' after bars_held 1. That is an LLM/news-driven early exit with no recorded pnl, so its value cannot be judged. Open positions rose to 6 with net equity below 100.",
+        "proposed_change": "Log pnl and r_multiple for news-triggered exits and compare them to the rules-based exit counterfactual. Keep exposure within coded limits; no limit change proposed."
+      },
+      {
+        "severity": "info",
+        "area": "calibration",
+        "finding": "The journal records no stated confidence for any decision, so calibration of confidence against outcomes cannot be assessed.",
+        "proposed_change": "Record LLM confidence per decision alongside realized outcomes to enable calibration review once enough closed trades exist."
+      },
+      {
+        "severity": "info",
+        "area": "strategy_drift",
+        "finding": "Child variants 'crypto-entry-mode-high-breakout-3/4' appear on the same date as live stock trading, with 0 positions and no out-of-sample results. There is no evidence yet that they win beyond in-sample.",
+        "proposed_change": "Require pre-registered out-of-sample evaluation for refine variants before promotion, and report their results separately from live runs."
+      }
+    ],
+    "cost_per_decision_usd": 0.006019283571428571,
+    "llm_added_value_assessment": "Not demonstrable this week. The filter cost 0.042134985 USD over 28 calls and 7 decisions (0.006019 per decision), vetoing 5. shadow_vs_primary is null, fills are unconfirmed, and MRK exit pnl is null, so there is no evidence the vetoes or the news exit improved results. Net equity ended at 99.98192951, below 100.0, mostly due to an unexplained deduction larger than AI cost. Keep the filter only if shadow comparison shows it beats rules-only net of its cost."
+  },
+  "call": {
+    "role": "reviewer",
+    "model": "claude-opus-5-5",
+    "ok": true,
+    "cost_usd": 0.048702,
+    "input_tokens": 833,
+    "output_tokens": 1954,
+    "cached_tokens": 0,
+    "stop_reason": "end_turn",
+    "error": ""
+  }
+}
