@@ -356,38 +356,6 @@
   "iterations": [
     {
       "date": "2026-10-23",
-      "proposal": "evolve macro: max_position_pct_macro=1.0, impulse_min_z=1.75, risk_per_trade_pct=0.049, max_open_risk_pct=0.105, max_hold_bars=108, min_pct_of_high=0.808, trail_atr=7.334, exit_closes_below_mid=834, take_profit_r=0.868",
-      "kind": "sweep",
-      "stage": "evolve",
-      "hypothesis": "mutation of one of the best cells found so far",
-      "overrides": {
-        "risk.max_position_pct_macro": 1.0,
-        "macro.impulse_min_z": 1.75,
-        "risk.risk_per_trade_pct": 0.049,
-        "risk.max_open_risk_pct": 0.105,
-        "macro.max_hold_bars": 108,
-        "macro.min_pct_of_high": 0.808,
-        "macro.trail_atr": 7.334,
-        "macro.exit_closes_below_mid": 834,
-        "macro.take_profit_r": 0.868
-      },
-      "sleeve": "macro",
-      "cost_usd": 0.0,
-      "is_cagr": 0.013627583955368117,
-      "oos_cagr": 0.019553173547448788,
-      "is_dd": -0.25391552545411145,
-      "oos_dd": -0.2063097874561266,
-      "parent_oos_cagr": 0.04179486793763254,
-      "oos_prop": 0.0,
-      "parent_oos_prop": 0.01977401129943503,
-      "oos_score": -0.012711864406779662,
-      "oos_prop_days": 0.0,
-      "oos_score_se": 0.010253649330028751,
-      "prop_key": "0.08/0.05/0.05/0.1/static/5d/60h/5s/0.5/intraday/se",
-      "verdict": "rejected: OOS prop score -0.01 (pass 0%, breach 3%) does not beat parent +0.02"
-    },
-    {
-      "date": "2026-10-23",
       "proposal": "evolve crypto: entry_mode=ma_pullback, exit_closes_below_mid=334, trail_atr=6.334, crypto_sleeve_pct=0.932, max_open_risk_pct=0.075, risk_per_trade_pct=0.018, max_position_pct_crypto=0.611, max_daily_loss_pct=0.02",
       "kind": "sweep",
       "stage": "evolve",
@@ -6744,6 +6712,15 @@
       "oos_prop": 0.0405982905982906,
       "parent_oos_prop": 0.004273504273504274,
       "verdict": "passed but not spawned: tier base allows 4 children; 4 active"
+    },
+    {
+      "date": "2026-11-22",
+      "proposal": "",
+      "hypothesis": "",
+      "overrides": {},
+      "sleeve": "",
+      "cost_usd": 0.0,
+      "verdict": "no proposals (model reply rejected: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChJcvjFQwdVFpXbsddQBT'})"
     }
   ]
 }
