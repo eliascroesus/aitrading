@@ -356,38 +356,6 @@
   "iterations": [
     {
       "date": "2026-10-23",
-      "proposal": "evolve macro: max_position_pct_macro=1.0, impulse_min_z=1.75, risk_per_trade_pct=0.049, max_open_risk_pct=0.105, max_hold_bars=108, min_pct_of_high=0.808, trail_atr=7.334, take_profit_r=0.062, exit_closes_below_mid=859",
-      "kind": "sweep",
-      "stage": "evolve",
-      "hypothesis": "mutation of one of the best cells found so far",
-      "overrides": {
-        "risk.max_position_pct_macro": 1.0,
-        "macro.impulse_min_z": 1.75,
-        "risk.risk_per_trade_pct": 0.049,
-        "risk.max_open_risk_pct": 0.105,
-        "macro.max_hold_bars": 108,
-        "macro.min_pct_of_high": 0.808,
-        "macro.trail_atr": 7.334,
-        "macro.take_profit_r": 0.062,
-        "macro.exit_closes_below_mid": 859
-      },
-      "sleeve": "macro",
-      "cost_usd": 0.0,
-      "is_cagr": 0.01282729407890959,
-      "oos_cagr": -0.010760627019176239,
-      "is_dd": -0.15896093370497344,
-      "oos_dd": -0.25828595329104787,
-      "parent_oos_cagr": 0.04179486793763254,
-      "oos_prop": 0.0,
-      "parent_oos_prop": 0.01977401129943503,
-      "oos_score": -0.012711864406779662,
-      "oos_prop_days": 0.0,
-      "oos_score_se": 0.01025364933002875,
-      "prop_key": "0.08/0.05/0.05/0.1/static/5d/60h/5s/0.5/intraday/se",
-      "verdict": "rejected: OOS prop score -0.01 (pass 0%, breach 3%) does not beat parent +0.02"
-    },
-    {
-      "date": "2026-10-23",
       "proposal": "evolve stocks: entry_mode=template_cross, trail_atr=3.833, failure_stop_bars=345, max_open_risk_pct=0.07, target_annual_vol=0.18, risk_per_trade_pct=0.014, max_positions=7, trail_atr_late=4.333, max_position_pct_etf=0.458, review_bars=42, min_pct_of_high=0.765, exit_closes_below_mid=750, stop_initial_atr=3.481",
       "kind": "sweep",
       "stage": "evolve",
@@ -6677,6 +6645,15 @@
       "sleeve": "",
       "cost_usd": 0.0,
       "verdict": "no proposals (model reply rejected: 401 invalid x-api-key (request_id: req_011ChmDcKP9qsKnhuXjf7RCH, path: /v1/messages, type: authentication_error))"
+    },
+    {
+      "date": "2026-12-14",
+      "proposal": "",
+      "hypothesis": "",
+      "overrides": {},
+      "sleeve": "",
+      "cost_usd": 0.0,
+      "verdict": "no proposals (model reply rejected: 401 invalid x-api-key (request_id: req_011Ci13FAZsjJX2Md1WwegUi, path: /v1/messages, type: authentication_error))"
     }
   ]
 }
